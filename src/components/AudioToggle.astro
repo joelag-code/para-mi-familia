@@ -1,0 +1,40 @@
+---
+import { Music2 } from '@lucide/astro';
+
+interface Props {
+  labelPlaying: string;
+  labelPaused: string;
+}
+
+const { labelPlaying, labelPaused } = Astro.props;
+---
+
+<button
+  class="audio-toggle"
+  data-audio-toggle
+  data-visible="false"
+  data-playing="true"
+  type="button"
+  aria-label="Pausar o reanudar la música"
+>
+  <Music2 strokeWidth={2} />
+  <span class="audio-bars"><span></span><span></span><span></span></span>
+  <span class="audio-label" data-label-playing>{labelPlaying}</span>
+  <span class="audio-label" data-label-paused hidden>{labelPaused}</span>
+</button>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-audio-toggle]');
+  if (toggle) {
+    const playingLabel = toggle.querySelector<HTMLElement>('[data-label-playing]');
+    const pausedLabel = toggle.querySelector<HTMLElement>('[data-label-paused]');
+    const sync = () => {
+      const isPlaying = toggle.getAttribute('data-playing') === 'true';
+      if (playingLabel) playingLabel.hidden = !isPlaying;
+      if (pausedLabel) pausedLabel.hidden = isPlaying;
+    };
+    const observer = new MutationObserver(sync);
+    observer.observe(toggle, { attributes: true, attributeFilter: ['data-playing'] });
+    sync();
+  }
+</script>

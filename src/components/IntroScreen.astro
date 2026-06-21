@@ -1,0 +1,28 @@
+---
+import { Play } from '@lucide/astro';
+
+interface Props {
+  kicker: string;
+  title: string;
+  subtitle: string;
+  buttonLabel: string;
+  audioSrc: string;
+}
+
+const { kicker, title, subtitle, buttonLabel, audioSrc } = Astro.props;
+---
+
+<div class="intro" data-intro data-closed="false">
+  <div class="intro-inner">
+    <span class="intro-kicker">{kicker}</span>
+    <h1 class="intro-title">{title}</h1>
+    <p class="intro-sub">{subtitle}</p>
+    <button class="intro-button" data-intro-enter type="button">
+      <Play strokeWidth={2.2} />
+      {buttonLabel}
+    </button>
+    <span class="intro-hint">Actívale el volumen a tu dispositivo</span>
+  </div>
+</div>
+
+<audio data-bg-audio loop preload="none" src={audioSrc}></audio>

@@ -1,0 +1,375 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import IntroScreen from '../components/IntroScreen.astro';
+import AudioToggle from '../components/AudioToggle.astro';
+import { Users, HeartHandshake, Sparkles, House, ChevronDown, PartyPopper, Mountain, Utensils, Music, Sun } from '@lucide/astro';
+
+const groups = [
+  { icon: Users, label: 'Tíos y tías', text: 'Por estar siempre presentes en los momentos importantes, por los consejos que no pedimos pero que necesitábamos, y por tratarnos casi como a sus propios hijos.' },
+  { icon: HeartHandshake, label: 'Primos y primas', text: 'Por las risas, las travesuras, los secretos compartidos y los recuerdos de infancia que solo se viven en familia. Crecer junto a ustedes fue una de las mejores partes de crecer.' },
+  { icon: House, label: 'Abuelos y abuelas', text: 'Por ser la raíz de todo esto, por su sabiduría, por las historias que nos contaron y por el cariño de toda una vida que se siente en cada visita.' },
+  { icon: Sun, label: 'Padrinos y madrinas', text: 'Por el apoyo extra que nos dieron sin que fuera obligación, por estar presentes en las fechas importantes y por el cariño que va más allá de lo formal.' },
+  { icon: Music, label: 'Familia que se hizo cercana', text: 'Por esas personas que sin ser sangre se ganaron un lugar en la familia, compartiendo fiestas, comidas y preocupaciones como uno más de nosotros.' },
+  { icon: Sparkles, label: 'Toda la familia en general', text: 'Por cada reunión, cada consejo, cada plato compartido y cada momento que nos ha hecho sentir acompañados, sin importar la distancia.' }
+];
+
+const qualities = [
+  { icon: Users, label: 'Unión', text: 'Nos enseñaron que familia también se elige y se cuida todos los días, no solo en las fechas especiales.' },
+  { icon: HeartHandshake, label: 'Apoyo', text: 'Estuvieron ahí sin que nadie se los pidiera, en las buenas y, sobre todo, en las difíciles.' },
+  { icon: PartyPopper, label: 'Alegría', text: 'Convirtieron reuniones comunes en recuerdos imborrables, con música, comida y mucha conversación.' },
+  { icon: Mountain, label: 'Raíces', text: 'Nos enseñaron de dónde venimos, de qué pueblo, de qué costumbres, y de qué estamos hechos.' },
+  { icon: Utensils, label: 'Hospitalidad', text: 'Siempre hubo un plato de más en la mesa para quien llegara, sin preguntar, sin medir.' },
+  { icon: House, label: 'Pertenencia', text: 'Nos hicieron sentir en casa incluso lejos de casa, porque la familia también es un lugar al que volver.' }
+];
+
+const celebrations = [
+  'Las reuniones familiares que terminaban en huayno y cumbia hasta tarde, sin que nadie quisiera irse.',
+  'Las comidas compartidas donde siempre alcanzaba para todos, sin importar cuántos llegaran.',
+  'Las costumbres de la sierra que nos transmitieron, y que ahora intentamos no dejar morir.',
+  'Las historias de los abuelos contadas una y otra vez, que ya forman parte de quiénes somos.'
+];
+---
+
+<BaseLayout
+  title="Para mi familia — Gracias por estar"
+  description="Un homenaje a mis tíos, primos, abuelos y a toda mi familia."
+  themeColor="#C1502E"
+  fontHref="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Baloo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+>
+  <IntroScreen
+    kicker="Para mi familia"
+    title="Antes de entrar, dale play a esto"
+    subtitle="Una página para agradecer a quienes siempre tienen un lugar reservado en nuestra mesa."
+    buttonLabel="Entrar"
+    audioSrc="/audio/familia/cancion.mp3"
+  />
+  <AudioToggle labelPlaying="Sonando" labelPaused="En pausa" />
+
+  <div class="confetti-field" aria-hidden="true">
+    {Array.from({ length: 18 }).map((_, i) => (
+      <span
+        class={`confetti c${(i % 4) + 1}`}
+        style={`left:${(i * 53) % 100}%; animation-delay:${(i % 9) * 1.1}s; animation-duration:${9 + (i % 4) * 2}s;`}
+      ></span>
+    ))}
+  </div>
+
+  <main>
+    <!-- HERO con chakana -->
+    <section class="hero">
+      <div class="chakana-bg" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <path
+            class="chakana-path"
+            pathLength="1000"
+            fill="none"
+            d="M80,20 H120 V60 H160 V100 H120 V160 H80 V100 H40 V60 H80 Z"
+          ></path>
+        </svg>
+      </div>
+      <div class="wrap hero-content">
+        <span class="eyebrow">Gratitud en familia</span>
+        <h1 class="hero-title reveal">Gracias por ser<br />parte de nuestra mesa</h1>
+        <p class="hero-sub reveal reveal-delay-2">
+          Una familia no se mide en sangre, se mide en presencia. Y ustedes siempre han estado ahí,
+          en cada reunión, cada fiesta, cada momento que vale la pena recordar.
+        </p>
+      </div>
+      <div class="zigzag" aria-hidden="true"></div>
+      <div class="scroll-cue">
+        <span>Desliza</span>
+        <ChevronDown strokeWidth={2} />
+      </div>
+    </section>
+
+    <!-- QUE SIGNIFICA FAMILIA -->
+    <section class="section meaning-section">
+      <div class="wrap meaning-grid">
+        <span class="eyebrow reveal">Antes de seguir</span>
+        <h2 class="section-title reveal">Lo que significa familia para nosotros</h2>
+        <div class="meaning-text reveal reveal-delay-1">
+          <p>
+            Venimos de la sierra, y eso se nota en todo: en la forma en que celebramos, en la
+            comida que compartimos, en la música que no falta en ninguna reunión y en el cariño
+            que se demuestra con hechos más que con palabras. Familia, para nosotros, nunca fue
+            solo un concepto bonito; siempre fue algo concreto, presente, de todos los días.
+          </p>
+          <p>
+            Cada tío, cada tía, cada primo, cada abuelo, ha puesto un ladrillo en lo que somos
+            hoy. Las costumbres que aprendimos, los valores que nos inculcaron, la forma en la
+            que entendemos el respeto y la unión, todo eso viene de ustedes, de generaciones que
+            decidieron quedarse cerca y construir algo juntos, incluso cuando la vida no lo
+            puso fácil.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATORIA -->
+    <section class="section dedication">
+      <div class="wrap">
+        <span class="eyebrow reveal">Esto es para ustedes</span>
+        <p class="dedication-text reveal reveal-delay-1">
+          Hay personas que son mucho más que familia: son refugio, son consejo, son risas en los
+          momentos difíciles y celebración en los buenos.
+          <span class="accent-text">Esta página es para cada uno de ustedes</span>, por cada
+          gesto, cada palabra y cada momento que nos han regalado a lo largo de los años.
+        </p>
+      </div>
+    </section>
+
+    <!-- GRUPOS DE LA FAMILIA -->
+    <section class="section groups">
+      <div class="zigzag-divider" aria-hidden="true"></div>
+      <div class="wrap">
+        <span class="eyebrow reveal">Gracias a cada uno</span>
+        <h2 class="section-title reveal">Siempre hay un lugar reservado para ustedes</h2>
+        <p class="section-intro reveal reveal-delay-1">
+          No hace falta poner nombres para saber a quién nos referimos: cada uno de ustedes sabe
+          el lugar que ocupa en esta familia.
+        </p>
+        <div class="group-grid">
+          {groups.map((g, i) => (
+            <div class={`group-card reveal reveal-delay-${Math.min(i + 1, 4)}`}>
+              <span class="group-icon"><g.icon strokeWidth={1.8} /></span>
+              <h3>{g.label}</h3>
+              <p>{g.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="zigzag-divider flip" aria-hidden="true"></div>
+    </section>
+
+    <!-- LO QUE CELEBRAMOS -->
+    <section class="section celebrations">
+      <div class="wrap">
+        <span class="eyebrow reveal">Nuestras costumbres</span>
+        <h2 class="section-title reveal">Lo que celebramos juntos</h2>
+        <ul class="celebration-list">
+          {celebrations.map((c, i) => (
+            <li class={`celebration-item reveal reveal-delay-${Math.min(i + 1, 4)}`}>
+              <Music strokeWidth={1.6} class="celebration-icon" />
+              <span>{c}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- CUALIDADES -->
+    <section class="section qualities">
+      <div class="wrap">
+        <span class="eyebrow reveal">Lo que aprendimos de ustedes</span>
+        <h2 class="section-title reveal">Seis cosas que nos dejó cada reunión</h2>
+        <div class="quality-row">
+          {qualities.map((q, i) => (
+            <div class={`quality-pill reveal reveal-delay-${Math.min(i + 1, 4)}`}>
+              <span class="pill-icon"><q.icon strokeWidth={1.8} /></span>
+              <div>
+                <h3>{q.label}</h3>
+                <p>{q.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="section closing">
+      <div class="wrap">
+        <span class="eyebrow reveal">Para toda la familia</span>
+        <h2 class="closing-title reveal">Gracias por ser nuestra familia</h2>
+        <p class="closing-text reveal reveal-delay-1">
+          Gracias por cada reunión, cada consejo y cada momento compartido. Gracias por mantener
+          viva la costumbre de juntarnos, de cocinar para todos, de poner música y de recordarnos
+          de dónde venimos. Esta familia es más fuerte gracias a ustedes.
+        </p>
+        <p class="closing-signature reveal reveal-delay-2">— Con todo el cariño, tu familia</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Hecho con cariño para toda la familia.</p>
+      <p class="song-credit">Sonando en esta página: <span data-song-name>Cholo Soy y No Me Compadezcas — Luis Abanto Morales</span></p>
+    </footer>
+  </main>
+
+  <script>
+    import { setupIntro } from '../scripts/intro';
+    import { setupReveal } from '../scripts/reveal';
+
+    setupIntro();
+    setupReveal();
+  </script>
+
+  <style>
+    :global(body) {
+      --bg: #fbf0de;
+      --bg-alt: #f3e2c2;
+      --ink: #3a2317;
+      --ink-soft: #7a5c45;
+      --accent: #c1502e;
+      --accent-2: #1b6b6b;
+      --accent-3: #d9a441;
+      --line: #e3cba0;
+      --font-display: 'Fraunces', serif;
+      --font-body: 'Baloo 2', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* CONFETI / PAPEL PICADO */
+    .confetti-field { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+    .confetti { position: absolute; top: -5%; width: 9px; height: 9px; opacity: 0.7; animation: drift linear infinite; }
+    .c1 { background: var(--accent); clip-path: polygon(50% 0%, 100% 100%, 0% 100%); }
+    .c2 { background: var(--accent-2); border-radius: 2px; }
+    .c3 { background: var(--accent-3); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+    .c4 { background: var(--ink); width: 6px; height: 6px; border-radius: 50%; }
+    @keyframes drift {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.7; }
+      100% { transform: translateY(110vh) translateX(40px) rotate(280deg); opacity: 0; }
+    }
+
+    /* HERO */
+    .hero { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .chakana-bg { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0.16; }
+    .chakana-bg svg { width: min(420px, 70vw); height: min(420px, 70vw); }
+    .chakana-path { stroke: var(--accent-2); stroke-width: 5; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw-chakana 2.4s 0.3s ease forwards; }
+    @keyframes draw-chakana { to { stroke-dashoffset: 0; } }
+    .hero-content { text-align: center; display: flex; flex-direction: column; gap: 1.5rem; align-items: center; position: relative; }
+    .hero-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 6.2vw, 4rem); line-height: 1.15; }
+    .hero-sub { max-width: 48ch; color: var(--ink-soft); font-size: clamp(1rem, 1.6vw, 1.15rem); line-height: 1.7; }
+    .zigzag {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 16px;
+      background: linear-gradient(135deg, var(--accent) 25%, transparent 25%) 0 0/16px 16px,
+                  linear-gradient(225deg, var(--accent-2) 25%, transparent 25%) 0 0/16px 16px,
+                  linear-gradient(45deg, var(--accent-3) 25%, transparent 25%) 0 0/16px 16px;
+      opacity: 0.8;
+    }
+
+    .section-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3.6vw, 2.2rem); margin-top: 0.8rem; max-width: 28ch; }
+    .section-intro { color: var(--ink-soft); margin-top: 1rem; max-width: 56ch; line-height: 1.7; }
+
+    /* QUE SIGNIFICA FAMILIA */
+    .meaning-grid { max-width: 760px; }
+    .meaning-text { margin-top: 1.6rem; display: flex; flex-direction: column; gap: 1.2rem; }
+    .meaning-text p { color: var(--ink-soft); line-height: 1.85; font-size: 1.05rem; }
+
+    /* DEDICATORIA */
+    .dedication-text { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.55; max-width: 32ch; }
+    .accent-text { color: var(--accent); }
+
+    /* GRUPOS */
+    .groups { position: relative; padding-block: 0; }
+    .zigzag-divider {
+      height: 20px;
+      background: linear-gradient(135deg, var(--accent) 25%, transparent 25%) 0 0/20px 20px,
+                  linear-gradient(225deg, var(--accent-2) 25%, transparent 25%) 0 0/20px 20px,
+                  linear-gradient(45deg, var(--accent-3) 25%, transparent 25%) 0 0/20px 20px;
+      opacity: 0.65;
+    }
+    .zigzag-divider.flip { transform: scaleY(-1); }
+    .groups .wrap { padding-block: clamp(3rem, 8vw, 5rem); }
+    .group-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.5rem; margin-top: 2.8rem; }
+    .group-card {
+      background: var(--bg-alt); border: 1px solid var(--line); border-radius: 20px;
+      padding: 1.9rem; display: flex; flex-direction: column; gap: 0.9rem;
+      transition: transform 0.4s ease, border-color 0.4s ease;
+    }
+    .group-card:hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--accent); }
+    .group-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent-2); }
+    .group-icon svg { width: 24px; height: 24px; }
+    .group-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; }
+    .group-card p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; }
+
+    /* CELEBRACIONES */
+    .celebration-list { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2.6rem; max-width: 640px; }
+    .celebration-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      background: var(--bg-alt); border: 1px solid var(--line); border-radius: 16px;
+      padding: 1.2rem 1.4rem;
+    }
+    .celebration-icon { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; margin-top: 0.2rem; }
+    .celebration-item span { color: var(--ink-soft); line-height: 1.6; font-size: 0.97rem; }
+
+    /* CUALIDADES en fila tipo cinta */
+    .quality-row { display: flex; flex-direction: column; gap: 1.1rem; margin-top: 2.8rem; }
+    .quality-pill {
+      display: grid; grid-template-columns: 56px 1fr; gap: 1.2rem; align-items: center;
+      background: var(--bg-alt); border: 1px solid var(--line); border-radius: 999px;
+      padding: 0.9rem 1.6rem;
+    }
+    .pill-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent); }
+    .pill-icon svg { width: 20px; height: 20px; }
+    .quality-pill h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; }
+    .quality-pill p { color: var(--ink-soft); font-size: 0.9rem; }
+
+    /* CIERRE */
+    .closing { text-align: center; }
+    .closing-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 5vw, 3.1rem); margin-top: 0.8rem; }
+    .closing-text { max-width: 50ch; margin: 1.2rem auto 0; color: var(--ink-soft); line-height: 1.8; font-size: 1.05rem; }
+    .closing-signature { margin-top: 1.6rem; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.05em; color: var(--accent); }
+
+    .footer { text-align: center; padding: 2.4rem 1rem 3rem; color: var(--ink-soft); font-size: 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; }
+    .song-credit { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; opacity: 0.8; }
+
+    /* =========================================================
+       RESPONSIVE ESPECÍFICO — FAMILIA
+       ========================================================= */
+
+    /* MÓVIL PEQUEÑO (hasta 480px) */
+    @media (max-width: 480px) {
+      .section { padding-block: 3.2rem; }
+      .confetti { width: 7px; height: 7px; }
+      .chakana-bg svg { width: 60vw; height: 60vw; }
+      .hero-title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+      .hero-sub { font-size: 0.95rem; }
+      .dedication-text { font-size: 1.25rem; }
+      .groups .wrap { padding-block: 2.6rem; }
+      .group-grid { grid-template-columns: 1fr; gap: 1.1rem; }
+      .group-card { padding: 1.5rem; }
+      .celebration-list { gap: 0.9rem; }
+      .quality-row { gap: 0.9rem; }
+      .quality-pill { grid-template-columns: 40px 1fr; padding: 0.8rem 1.1rem; border-radius: 20px; }
+      .pill-icon { width: 36px; height: 36px; }
+      .closing-title { font-size: 1.9rem; }
+    }
+
+    /* MÓVIL GRANDE / TABLET VERTICAL (481px – 767px) */
+    @media (min-width: 481px) and (max-width: 767px) {
+      .group-grid { grid-template-columns: repeat(2, 1fr); }
+      .quality-pill { grid-template-columns: 48px 1fr; }
+    }
+
+    /* TABLET HORIZONTAL (768px – 1023px) */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .group-grid { grid-template-columns: repeat(2, 1fr); }
+      .meaning-grid, .dedication .wrap { max-width: 640px; }
+    }
+
+    /* LAPTOP (1024px – 1439px) */
+    @media (min-width: 1024px) and (max-width: 1439px) {
+      .group-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* DESKTOP GRANDE (1440px en adelante) */
+    @media (min-width: 1440px) {
+      .hero-title { font-size: clamp(3.2rem, 5vw, 5rem); }
+      .group-grid { grid-template-columns: repeat(3, 1fr); }
+      .chakana-bg svg { width: 460px; height: 460px; }
+    }
+
+    /* Pantallas bajas en altura */
+    @media (max-height: 480px) and (orientation: landscape) {
+      .hero { min-height: auto; padding-block: 6rem 4rem; }
+    }
+
+    @media (max-width: 640px) {
+      .quality-pill { grid-template-columns: 44px 1fr; }
+    }
+  </style>
+</BaseLayout>
